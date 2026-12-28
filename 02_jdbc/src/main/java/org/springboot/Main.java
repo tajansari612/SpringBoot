@@ -64,3 +64,18 @@ public class Main {
 //        an invisible cursor sits before the first row.
     }
 }
+
+// Statement vs PreparedStatement
+// In JDBC, both run SQL queries, but they differ mainly in security, performance, and how they handle data:
+
+// Statement sends a plain, hardcoded SQL string directly to the database.
+// Downside: Vulnerable to SQL injection if you concatenate user input, and the database has to re-parse
+// the query every time it runs.
+// Use for: Static queries with no user input (like CREATE TABLE).
+
+// PreparedStatement uses a pre-compiled SQL template with ? placeholders for values.
+// Advantage: Prevents SQL injection (user input is treated strictly as data, not SQL code) and runs faster
+// when executing the same query repeatedly with different values.
+// Use for: Almost all SELECT, INSERT, UPDATE, and DELETE operations involving variables.
+//
+// Quick rule of thumb: Use PreparedStatement by default unless you have a completely static query with zero user input.
