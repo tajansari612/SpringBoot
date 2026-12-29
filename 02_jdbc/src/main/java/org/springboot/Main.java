@@ -50,6 +50,7 @@ public class Main {
             ResultSet rs = sql.executeQuery();
             rs.next();
             System.out.println(rs.getString("Name"));
+            conn.close();
         } catch (SQLException e) {
             System.err.println("Database error: " + e.getMessage());
         }
